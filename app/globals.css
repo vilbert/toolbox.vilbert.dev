@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+
+  --color-background: var(--frame-bg);
+  --color-foreground: var(--text-1);
+  --color-primary: var(--text-1);
+  --color-primary-foreground: var(--frame-bg);
+  --color-accent: var(--page-bg);
+  --color-accent-foreground: var(--text-1);
+  --color-popover: var(--frame-bg);
+  --color-popover-foreground: var(--text-1);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+  --color-muted: var(--page-bg);
+  --color-muted-foreground: var(--text-3);
+  --color-card: var(--frame-bg);
+  --color-card-foreground: var(--text-1);
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: var(--frame-bg);
+}
+
+:root {
+  --frame-bg: #faf8f4;
+  --page-bg: #efe9dd;
+  --hero-bg: #f2ede3;
+  --text-1: #211d16;
+  --text-2: #5c5648;
+  --text-3: #7a7264;
+  --text-mute: #a89f8d;
+  --cta-bg: #211d16;
+  --cta-fg: #ece7dd;
+  --footer-bg: #1a1711;
+  --hover-card: #fffdf9;
+
+  --border-faint:   rgba(33, 29, 22, 0.04);
+  --border-soft:    rgba(33, 29, 22, 0.12);
+  --border-mute:    rgba(33, 29, 22, 0.18);
+  --border:         rgba(33, 29, 22, 0.16);
+  --border-firm:    rgba(33, 29, 22, 0.20);
+  --border-strong:  rgba(33, 29, 22, 0.22);
+
+  --glass-nav:          rgba(250, 248, 244, 0.86);
+  --glass-pill:         rgba(250, 248, 244, 0.7);
+  --glass-button:       rgba(250, 248, 244, 0.6);
+  --glass-button-hover: rgba(250, 248, 244, 0.9);
+
+  --cta-glass-border:   rgba(236, 231, 221, 0.18);
+  --cta-glass-divider: rgba(236, 231, 221, 0.1);
+  --cta-glass-hover:   rgba(236, 231, 221, 0.06);
+
+  --foreground: var(--text-1);
+  --background: var(--frame-bg);
+  --primary: var(--text-1);
+  --primary-foreground: var(--frame-bg);
+  --accent: var(--page-bg);
+  --accent-foreground: var(--text-1);
+  --ring: rgba(33, 29, 22, 0.4);
+  --popover: var(--frame-bg);
+  --popover-foreground: var(--text-1);
+
+  --font-plex-sans: var(--font-plex-sans);
+  --font-plex-mono: var(--font-plex-mono);
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { 
+    background: var(--page-bg); 
+    color: var(--text-1);
+    font-family: var(--font-sans);
+  }
+  ::selection { background: var(--text-1); color: var(--frame-bg); }
+  a { color: inherit; text-decoration: none; }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.tool-sticky {
+  position: sticky;
+  top: 64px;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  background: var(--glass-nav);
+  border-bottom: 1px solid var(--border);
+}
